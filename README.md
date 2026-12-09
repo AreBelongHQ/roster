@@ -1,6 +1,10 @@
 # AreBelong roster
 
-**One JSON file. An open character roster.**
+**Open AreBelong characters, wards and couriers**
+
+The [character roster](roster.json) indexes heroes. The [world asset catalog](world-assets.json)
+indexes vision wards, detection wards and couriers. Each model has its own IPFS package.
+To add a ward or courier, follow the [world asset contribution guide](WORLD_ASSETS.md).
 
 [AreBelong](https://www.arebelong.com) is building a MOBA and sharing its characters
 for creators to download and use with credit. This repository is where you can

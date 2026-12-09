@@ -1,5 +1,7 @@
 # Contribute a character
 
+To submit a ward or courier CID, use the [world asset contribution guide](WORLD_ASSETS.md).
+
 Propose changes to the AreBelong roster in **[roster.json](roster.json)** at the repository root.
 Adding a character or publishing a new revision normally requires changing only
 this file. Names, models, animations, stats, voice lines and other content belong

@@ -1,0 +1,12 @@
+{
+  "$schema": "./world-assets.schema.json",
+  "schemaVersion": 1,
+  "wards": [
+    {"id": "trail-lantern", "cid": "bafybeiekpjnjrxk7dfzs5r6k3dqjrxwvtlthccjmv64tbrgujoklvfuvuq"},
+    {"id": "veil-chime", "cid": "bafybeibtufvv2pibiarkewn5dtd7hz2a5j4vnh3omb74gic3t3fbnznrk4"}
+  ],
+  "couriers": [
+    {"id": "kilnwing-postrunner", "cid": "bafybeihee5kswz2swuyg6tnl62uchrjp2pkqbzvhssdca6jign72gp2a6q"},
+    {"id": "tidewing-postrunner", "cid": "bafybeigk2q3njnp4whzwlaicj5t7ckj6aiojmb4gk3k2ka6bruj2bbfeqy"}
+  ]
+}
