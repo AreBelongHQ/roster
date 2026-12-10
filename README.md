@@ -6,6 +6,9 @@ The [character roster](roster.json) indexes heroes. The [world asset catalog](wo
 indexes vision wards, detection wards and couriers. Each model has its own IPFS package.
 To add a ward or courier, follow the [world asset contribution guide](WORLD_ASSETS.md).
 
+The [hero balance catalog](roster_balance.json) holds the playable heroes’ combat stats
+and ability tuning. To propose a buff or nerf, follow the [balance guide](BALANCE.md).
+
 [AreBelong](https://www.arebelong.com) is building a MOBA and sharing its characters
 for creators to download and use with credit. This repository is where you can
 propose new characters and improvements to existing ones.
@@ -33,6 +36,8 @@ Use Node 24; there are no dependencies to install:
 
 ```sh
 node scripts/validate-roster.mjs
+node scripts/validate-world-assets.mjs
+node scripts/validate-balance.mjs
 node --test test/*.test.mjs
 ```
 

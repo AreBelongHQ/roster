@@ -1,0 +1,489 @@
+{
+  "$schema": "./roster_balance.schema.json",
+  "schemaVersion": 1,
+  "balanceVersion": 1,
+  "heroes": [
+    {
+      "id": "varken",
+      "baseStats": {
+        "maxHealth": 1650,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 440,
+        "manaRegenPerSecond": 3.2,
+        "armor": 14,
+        "attackDamage": 76,
+        "attackRangeCm": 340,
+        "attackIntervalSeconds": 0.88,
+        "moveSpeedCmPerSecond": 625,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Siege Breaker",
+          "pattern": "Cleave",
+          "cooldownSeconds": 7,
+          "manaCost": 55,
+          "basePower": 120
+        },
+        {
+          "key": "W",
+          "name": "Sovereign Bulwark",
+          "pattern": "Guard",
+          "cooldownSeconds": 11,
+          "manaCost": 60
+        },
+        {
+          "key": "E",
+          "name": "Citadel Leap",
+          "pattern": "DashStrike",
+          "cooldownSeconds": 12,
+          "manaCost": 70,
+          "basePower": 110
+        },
+        {
+          "key": "R",
+          "name": "Crown of Ruin",
+          "pattern": "Pulse",
+          "cooldownSeconds": 65,
+          "manaCost": 110,
+          "basePower": 240
+        }
+      ]
+    },
+    {
+      "id": "hesper",
+      "baseStats": {
+        "maxHealth": 1180,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 520,
+        "manaRegenPerSecond": 3.2,
+        "armor": 6,
+        "attackDamage": 84,
+        "attackRangeCm": 920,
+        "attackIntervalSeconds": 0.92,
+        "moveSpeedCmPerSecond": 665,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Mournflight",
+          "pattern": "Line",
+          "cooldownSeconds": 6.5,
+          "manaCost": 50,
+          "basePower": 130
+        },
+        {
+          "key": "W",
+          "name": "Pallsmoke",
+          "pattern": "Guard",
+          "cooldownSeconds": 12,
+          "manaCost": 60
+        },
+        {
+          "key": "E",
+          "name": "Thriceknock",
+          "pattern": "Cleave",
+          "cooldownSeconds": 9.5,
+          "manaCost": 65,
+          "basePower": 145
+        },
+        {
+          "key": "R",
+          "name": "Telling",
+          "pattern": "FirstHit",
+          "cooldownSeconds": 60,
+          "manaCost": 100,
+          "basePower": 265
+        }
+      ]
+    },
+    {
+      "id": "veskar",
+      "baseStats": {
+        "maxHealth": 1740,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 400,
+        "manaRegenPerSecond": 3.2,
+        "armor": 16,
+        "attackDamage": 74,
+        "attackRangeCm": 350,
+        "attackIntervalSeconds": 0.88,
+        "moveSpeedCmPerSecond": 640,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Kiln Ram",
+          "pattern": "DashStrike",
+          "cooldownSeconds": 7.5,
+          "manaCost": 55,
+          "basePower": 125
+        },
+        {
+          "key": "W",
+          "name": "Banked Heat",
+          "pattern": "Pulse",
+          "cooldownSeconds": 10,
+          "manaCost": 50,
+          "basePower": 90
+        },
+        {
+          "key": "E",
+          "name": "Cinder Skitter",
+          "pattern": "Haste",
+          "cooldownSeconds": 11,
+          "manaCost": 60
+        },
+        {
+          "key": "R",
+          "name": "Furnace Break",
+          "pattern": "Pulse",
+          "cooldownSeconds": 65,
+          "manaCost": 110,
+          "basePower": 250
+        }
+      ]
+    },
+    {
+      "id": "veyra",
+      "baseStats": {
+        "maxHealth": 1580,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 480,
+        "manaRegenPerSecond": 3.2,
+        "armor": 13,
+        "attackDamage": 72,
+        "attackRangeCm": 340,
+        "attackIntervalSeconds": 0.88,
+        "moveSpeedCmPerSecond": 635,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Gatecrash",
+          "pattern": "Cleave",
+          "cooldownSeconds": 7,
+          "manaCost": 55,
+          "basePower": 120
+        },
+        {
+          "key": "W",
+          "name": "Shelter",
+          "pattern": "Rally",
+          "cooldownSeconds": 11,
+          "manaCost": 60,
+          "basePower": 60
+        },
+        {
+          "key": "E",
+          "name": "Bellstep",
+          "pattern": "DashStrike",
+          "cooldownSeconds": 10,
+          "manaCost": 65,
+          "basePower": 105
+        },
+        {
+          "key": "R",
+          "name": "Last Toll",
+          "pattern": "Pulse",
+          "cooldownSeconds": 62,
+          "manaCost": 105,
+          "basePower": 245
+        }
+      ]
+    },
+    {
+      "id": "cassia",
+      "baseStats": {
+        "maxHealth": 1240,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 490,
+        "manaRegenPerSecond": 3.2,
+        "armor": 7,
+        "attackDamage": 88,
+        "attackRangeCm": 320,
+        "attackIntervalSeconds": 0.88,
+        "moveSpeedCmPerSecond": 695,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Briar Rend",
+          "pattern": "Cleave",
+          "cooldownSeconds": 5.5,
+          "manaCost": 45,
+          "basePower": 135
+        },
+        {
+          "key": "W",
+          "name": "Canopy Veil",
+          "pattern": "Haste",
+          "cooldownSeconds": 12,
+          "manaCost": 55
+        },
+        {
+          "key": "E",
+          "name": "Vault Pounce",
+          "pattern": "DashStrike",
+          "cooldownSeconds": 9,
+          "manaCost": 60,
+          "basePower": 125
+        },
+        {
+          "key": "R",
+          "name": "Low Crown",
+          "pattern": "Cleave",
+          "cooldownSeconds": 55,
+          "manaCost": 100,
+          "basePower": 280
+        }
+      ]
+    },
+    {
+      "id": "barrow",
+      "baseStats": {
+        "maxHealth": 1620,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 450,
+        "manaRegenPerSecond": 3.2,
+        "armor": 12,
+        "attackDamage": 80,
+        "attackRangeCm": 350,
+        "attackIntervalSeconds": 0.88,
+        "moveSpeedCmPerSecond": 630,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Kedge",
+          "pattern": "FirstHit",
+          "cooldownSeconds": 8,
+          "manaCost": 55,
+          "basePower": 125
+        },
+        {
+          "key": "W",
+          "name": "Take the Strain",
+          "pattern": "Guard",
+          "cooldownSeconds": 11,
+          "manaCost": 55
+        },
+        {
+          "key": "E",
+          "name": "Shingle Break",
+          "pattern": "Cleave",
+          "cooldownSeconds": 9.5,
+          "manaCost": 65,
+          "basePower": 130
+        },
+        {
+          "key": "R",
+          "name": "Run Aground",
+          "pattern": "Burst",
+          "cooldownSeconds": 64,
+          "manaCost": 105,
+          "basePower": 260
+        }
+      ]
+    },
+    {
+      "id": "thessane",
+      "baseStats": {
+        "maxHealth": 1140,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 680,
+        "manaRegenPerSecond": 3.2,
+        "armor": 5,
+        "attackDamage": 78,
+        "attackRangeCm": 950,
+        "attackIntervalSeconds": 0.92,
+        "moveSpeedCmPerSecond": 650,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "First Contact",
+          "pattern": "Burst",
+          "cooldownSeconds": 6,
+          "manaCost": 60,
+          "basePower": 140
+        },
+        {
+          "key": "W",
+          "name": "Fixed Stars",
+          "pattern": "Burst",
+          "cooldownSeconds": 10,
+          "manaCost": 70,
+          "basePower": 115
+        },
+        {
+          "key": "E",
+          "name": "Diamond Ring",
+          "pattern": "Pulse",
+          "cooldownSeconds": 12,
+          "manaCost": 75,
+          "basePower": 120
+        },
+        {
+          "key": "R",
+          "name": "Totality",
+          "pattern": "Burst",
+          "cooldownSeconds": 68,
+          "manaCost": 120,
+          "basePower": 290
+        }
+      ]
+    },
+    {
+      "id": "septima",
+      "baseStats": {
+        "maxHealth": 1220,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 660,
+        "manaRegenPerSecond": 3.2,
+        "armor": 6,
+        "attackDamage": 80,
+        "attackRangeCm": 920,
+        "attackIntervalSeconds": 0.92,
+        "moveSpeedCmPerSecond": 675,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Lurelight",
+          "pattern": "FirstHit",
+          "cooldownSeconds": 8,
+          "manaCost": 60,
+          "basePower": 130
+        },
+        {
+          "key": "W",
+          "name": "Eyespots",
+          "pattern": "Guard",
+          "cooldownSeconds": 12,
+          "manaCost": 70
+        },
+        {
+          "key": "E",
+          "name": "False Echo",
+          "pattern": "Haste",
+          "cooldownSeconds": 13,
+          "manaCost": 75
+        },
+        {
+          "key": "R",
+          "name": "Dawnless",
+          "pattern": "Pulse",
+          "cooldownSeconds": 65,
+          "manaCost": 110,
+          "basePower": 275
+        }
+      ]
+    },
+    {
+      "id": "orren",
+      "baseStats": {
+        "maxHealth": 1460,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 560,
+        "manaRegenPerSecond": 3.2,
+        "armor": 10,
+        "attackDamage": 70,
+        "attackRangeCm": 360,
+        "attackIntervalSeconds": 0.88,
+        "moveSpeedCmPerSecond": 650,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Leadline",
+          "pattern": "Line",
+          "cooldownSeconds": 7,
+          "manaCost": 50,
+          "basePower": 115
+        },
+        {
+          "key": "W",
+          "name": "Deadwater",
+          "pattern": "Rally",
+          "cooldownSeconds": 11,
+          "manaCost": 65,
+          "basePower": 80
+        },
+        {
+          "key": "E",
+          "name": "Backwash",
+          "pattern": "Pulse",
+          "cooldownSeconds": 10,
+          "manaCost": 60,
+          "basePower": 105
+        },
+        {
+          "key": "R",
+          "name": "Floodmark",
+          "pattern": "Line",
+          "cooldownSeconds": 62,
+          "manaCost": 110,
+          "basePower": 240
+        }
+      ]
+    },
+    {
+      "id": "torvak",
+      "baseStats": {
+        "maxHealth": 1780,
+        "healthRegenPerSecond": 4.5,
+        "maxMana": 430,
+        "manaRegenPerSecond": 3.2,
+        "armor": 16,
+        "attackDamage": 78,
+        "attackRangeCm": 350,
+        "attackIntervalSeconds": 0.88,
+        "moveSpeedCmPerSecond": 615,
+        "bountyGold": 300
+      },
+      "abilities": [
+        {
+          "key": "Q",
+          "name": "Anvil Toss",
+          "pattern": "Burst",
+          "cooldownSeconds": 8,
+          "manaCost": 55,
+          "basePower": 130
+        },
+        {
+          "key": "W",
+          "name": "Runewall Aegis",
+          "pattern": "Guard",
+          "cooldownSeconds": 12,
+          "manaCost": 60
+        },
+        {
+          "key": "E",
+          "name": "Tectonic Charge",
+          "pattern": "DashStrike",
+          "cooldownSeconds": 11,
+          "manaCost": 65,
+          "basePower": 120
+        },
+        {
+          "key": "R",
+          "name": "Cataclysm Fissure",
+          "pattern": "Line",
+          "cooldownSeconds": 68,
+          "manaCost": 115,
+          "basePower": 270
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AreBelong playable hero balance",
+  "description": "Level-one hero stats and rank-one abilities for the native game. Hero IDs identify playable definitions independently of IPFS package availability. Each ID occurs once.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "balanceVersion", "heroes"],
+  "properties": {
+    "$schema": {"const": "./roster_balance.schema.json"},
+    "schemaVersion": {"const": 1},
+    "balanceVersion": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "heroes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/hero"}
+    }
+  },
+  "$defs": {
+    "float": {"type": "number", "minimum": -3.4028234663852886e38, "maximum": 3.4028234663852886e38},
+    "nonnegative": {"$ref": "#/$defs/float", "minimum": 0},
+    "positive": {"$ref": "#/$defs/float", "minimum": 1.401298464324817e-45},
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "baseStats", "abilities"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$"},
+        "baseStats": {"$ref": "#/$defs/baseStats"},
+        "abilities": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {"$ref": "#/$defs/ability", "properties": {"key": {"const": "Q"}}},
+            {"$ref": "#/$defs/ability", "properties": {"key": {"const": "W"}}},
+            {"$ref": "#/$defs/ability", "properties": {"key": {"const": "E"}}},
+            {"$ref": "#/$defs/ability", "properties": {"key": {"const": "R"}}}
+          ]
+        }
+      }
+    },
+    "baseStats": {
+      "description": "Starting values before levels, purchases and active effects. Bounty is the base killer award and contributes to the assist pool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxHealth", "healthRegenPerSecond", "maxMana", "manaRegenPerSecond", "armor", "attackDamage", "attackRangeCm", "attackIntervalSeconds", "moveSpeedCmPerSecond", "bountyGold"],
+      "properties": {
+        "maxHealth": {"$ref": "#/$defs/positive"},
+        "healthRegenPerSecond": {"$ref": "#/$defs/nonnegative"},
+        "maxMana": {"$ref": "#/$defs/nonnegative"},
+        "manaRegenPerSecond": {"$ref": "#/$defs/nonnegative"},
+        "armor": {"$ref": "#/$defs/float", "description": "Armor may be negative."},
+        "attackDamage": {"$ref": "#/$defs/nonnegative"},
+        "attackRangeCm": {"$ref": "#/$defs/nonnegative"},
+        "attackIntervalSeconds": {"$ref": "#/$defs/positive"},
+        "moveSpeedCmPerSecond": {"$ref": "#/$defs/nonnegative"},
+        "bountyGold": {"type": "integer", "minimum": 0, "maximum": 2147483647}
+      }
+    },
+    "ability": {
+      "description": "Q/W/E/R order and pattern identify the native cast. Rank modifiers and targeting shapes are shared engine rules.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "pattern", "cooldownSeconds", "manaCost"],
+      "properties": {
+        "key": {"enum": ["Q", "W", "E", "R"]},
+        "name": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "pattern": {"enum": ["Cleave", "Line", "FirstHit", "Burst", "Pulse", "Guard", "Haste", "Rally", "DashStrike"]},
+        "cooldownSeconds": {"$ref": "#/$defs/positive"},
+        "manaCost": {"$ref": "#/$defs/nonnegative"},
+        "basePower": {"$ref": "#/$defs/nonnegative", "description": "Rank-one healing for Rally or raw pre-mitigation damage for offensive patterns. Guard and Haste use shared duration and buff rules."}
+      },
+      "if": {"properties": {"pattern": {"enum": ["Guard", "Haste"]}}},
+      "then": {"not": {"required": ["basePower"]}},
+      "else": {"required": ["basePower"]}
+    }
+  }
+}

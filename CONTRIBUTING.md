@@ -1,6 +1,8 @@
 # Contribute a character
 
 To submit a ward or courier CID, use the [world asset contribution guide](WORLD_ASSETS.md).
+To tune a playable hero’s combat stats or abilities, edit [roster_balance.json](roster_balance.json)
+and follow the [balance pull request guide](BALANCE.md).
 
 Propose changes to the AreBelong roster in **[roster.json](roster.json)** at the repository root.
 Adding a character or publishing a new revision normally requires changing only

@@ -10,9 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: node scripts/validate-roster.mjs
       - run: node scripts/validate-world-assets.mjs
+      - run: node scripts/validate-balance.mjs
       - run: node --test test/*.test.mjs
+      - name: Show hero tuning changes and check the balance version
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/compare-balance.mjs "$BASE_SHA"

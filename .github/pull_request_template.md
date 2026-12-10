@@ -1,3 +1,15 @@
+Keep the section that applies to your change.
+
+## Hero balance
+
+- Hero ID and affected stat or ability slot
+- Previous and proposed values
+- Gameplay problem and expected effect
+- Match situation, playtest observations or supporting numbers
+- New balance version and validation results
+
+See the [hero balance guide](https://github.com/AreBelongHQ/roster/blob/main/BALANCE.md).
+
 ## Package contribution
 
 - Index and stable ID(s) (hero, ward or courier):
