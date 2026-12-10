@@ -6,6 +6,8 @@ The [character roster](roster.json) indexes heroes. The [world asset catalog](wo
 indexes vision wards, detection wards and couriers. Each model has its own IPFS package.
 To add a ward or courier, follow the [world asset contribution guide](WORLD_ASSETS.md).
 
+Want to help keep a package available? Use [megaPin](https://github.com/AreBelongHQ/megaPin) to browse the catalogue and pin a hero, ward or courier on your own IPFS node. Participation is optional.
+
 The [hero balance catalog](roster_balance.json) holds the playable heroes’ combat stats
 and ability tuning. To propose a buff or nerf, follow the [balance guide](BALANCE.md).
 
@@ -19,7 +21,7 @@ propose new characters and improvements to existing ones.
 2. Fork this repository. Edit **[roster.json](roster.json)** to add a hero ID and
    package CID, or replace the CID for an existing hero.
 3. Open a pull request to `main` with a summary, asset authors/credit, reuse terms
-   and known limitations. A maintainer reviews the package before merging.
+   and known limitations. Jorge approves external PRs before they merge.
 
 Read **[the contribution guide](CONTRIBUTING.md)** for the full process and
 **[the package reference](PACKAGE.md)** for the content the website understands.
