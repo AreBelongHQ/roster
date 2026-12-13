@@ -10,6 +10,9 @@ function fields(catalog) {
     for (const [field, value] of Object.entries(hero.baseStats)) {
       rows.set(`${hero.id}.baseStats.${field}`, value);
     }
+    for (const [field, value] of Object.entries(hero.spellTuning ?? {})) {
+      rows.set(`${hero.id}.spellTuning.${field}`, value);
+    }
     for (const {key, ...values} of hero.abilities) {
       for (const [field, value] of Object.entries(values)) {
         rows.set(`${hero.id}.${key}.${field}`, value);

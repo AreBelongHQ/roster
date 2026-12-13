@@ -19,6 +19,23 @@ Hero IDs and Q/W/E/R slots identify what is being tuned. The ability name and pa
 
 The first version preserves tuning for ten playable heroes. Character packages have an independent publication schedule. A hero can have a playable balance entry before its public asset package ships, and a published character can receive its first balance entry when it becomes playable. Use [roster.json](roster.json) for character CIDs and [world-assets.json](world-assets.json) for ward and courier CIDs.
 
+## Madame Ashveil
+
+Schema 2 adds `spellTuning` to the `ashveil` row. Balance 3 carries forward the existing values for all 11 heroes. The block is required for Madame and reserved for her kit. This keeps the behavior of other heroes unchanged. Use the [schema](roster_balance.schema.json) for the accepted range of each value.
+
+| Gameplay | Fields and units |
+| --- | --- |
+| Defense | `magicResistance` gives the resistance rating before items. |
+| Gilded Curse | `curseThreshold` counts hits. `curseDurationSeconds` sets the mark lifetime and `curseBurstSeconds` the burst visual. Damage starts at `curseBaseDamage` and adds `curseDamagePerLevel` for each level after one. |
+| Royal Decree | `qRangeCm`, `qRadiusCm` and `qSpeedCmPerSecond` define the swept bolt. `qPowerPerRank` adds damage for each rank above one. `qBonusAttackRatio` multiplies bonus attack damage. Flight must take 0.05 to 5 seconds. |
+| Velvet Haze | `wRangeCm` measures reach to the center and `wRadiusCm` measures the field. `wDurationSeconds` sets its lifetime. `wSlowFraction` of 0.3 slows movement by 30%. `wPowerPerRank` adds damage to each pulse per additional rank. |
+| Vanishing Act | `eRangeCm`, `eLandingRadiusCm` and `eMinimumTravelCm` describe the blink preview and travel limits. The destination still has to clear collision. Keep minimum travel below range and E power at zero. `eCooldownReductionPerRank` subtracts a fraction of the base cooldown per extra rank. Rank five must retain at least 0.1 seconds. |
+| The Final Decree | `rRangeCm`, `rRadiusCm` and `rDurationSeconds` define the vortex. `rPullCmPerSecond` controls inward movement. Each additional rank adds `rPowerPerRank` to each pulse and removes `rCooldownReductionSecondsPerRank` seconds from recharge. |
+| Cast timing | `qWindupSeconds`, `wWindupSeconds` and `rWindupSeconds` set the time to release. The cast animation follows that timing. Each cooldown must exceed its windup at every rank. Q, W and R require positive base power. |
+| Fields | `damagePeriodSeconds` spaces pulses. `fieldUpdatesPerSecond` controls how frequently the server samples occupants. Both fields must fit 1 to 64 whole pulse periods with at least one sample per period. Leave at least one update between field duration and the shortest cooldown. |
+
+A field deals damage when it opens and skips the expiry instant. For example, a five-second haze with a half-second period deals ten pulses to a target that stays inside. The contribution check rounds timing calculations to the game's single-precision values. Client and server builds need the same reviewed snapshot and a schema 2 importer.
+
 ## Open a pull request
 
 1. Fork the repository and edit the values for the affected hero. Increase the top-level `balanceVersion` by one for the whole patch. Leave `schemaVersion` at its current value when editing numbers.

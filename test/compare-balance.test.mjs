@@ -15,6 +15,19 @@ test('the first catalog starts at version one', () => {
   assert.throws(() => compareBalance(null, {...base, balanceVersion: 2}));
 });
 
+test('spell tuning additions, updates and removals require a version and appear in the review', () => {
+  const old = {schemaVersion: 2, balanceVersion: 3, heroes: [{...base.heroes[0], id: 'ashveil',
+    spellTuning: {qRangeCm: 900, eRangeCm: 425}}]};
+  const next = structuredClone(old);
+  next.heroes[0].spellTuning = {qRangeCm: 950, wSlowFraction: 0.3};
+  assert.throws(() => compareBalance(old, next), /Expected balanceVersion 4/);
+  next.balanceVersion++;
+  assert.deepEqual(compareBalance(old, next), ['Balance version 4',
+    'ashveil.spellTuning.eRangeCm   425 → (absent)',
+    'ashveil.spellTuning.qRangeCm   900 → 950',
+    'ashveil.spellTuning.wSlowFraction   (absent) → 0.3']);
+});
+
 test('reordering heroes or abilities produces no tuning differences', () => {
   const head = structuredClone(base);
   head.heroes.reverse();

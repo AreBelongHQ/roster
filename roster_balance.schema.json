@@ -7,7 +7,7 @@
   "required": ["$schema", "schemaVersion", "balanceVersion", "heroes"],
   "properties": {
     "$schema": {"const": "./roster_balance.schema.json"},
-    "schemaVersion": {"const": 1},
+    "schemaVersion": {"const": 2},
     "balanceVersion": {"type": "integer", "minimum": 1, "maximum": 2147483647},
     "heroes": {
       "type": "array",
@@ -23,7 +23,19 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "baseStats", "abilities"],
+      "if": {"properties": {"id": {"const": "ashveil"}}},
+      "then": {
+        "required": ["spellTuning"],
+        "properties": {"abilities": {"prefixItems": [
+          {"$ref": "#/$defs/ashveilDamage"},
+          {"$ref": "#/$defs/ashveilDamage"},
+          {"properties": {"basePower": {"const": 0}}},
+          {"$ref": "#/$defs/ashveilDamage"}
+        ]}}
+      },
+      "else": {"not": {"required": ["spellTuning"]}},
       "properties": {
+        "spellTuning": {"$ref": "#/$defs/ashveil"},
         "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$"},
         "baseStats": {"$ref": "#/$defs/baseStats"},
         "abilities": {
@@ -37,6 +49,58 @@
             {"$ref": "#/$defs/ability", "properties": {"key": {"const": "R"}}}
           ]
         }
+      }
+    },
+    "ashveilDamage": {
+      "required": ["basePower"],
+      "properties": {"basePower": {"type": "number", "minimum": 0.001, "maximum": 100000}}
+    },
+    "ashveil": {
+      "description": "Madame Ashveil only. Distances use centimetres. Fractions are decimal multipliers. The game and repository also validate combinations before import.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magicResistance", "curseDurationSeconds", "curseThreshold", "curseBurstSeconds",
+        "curseBaseDamage", "curseDamagePerLevel", "qRangeCm", "qRadiusCm",
+        "qSpeedCmPerSecond", "qPowerPerRank", "qBonusAttackRatio", "qWindupSeconds",
+        "wRangeCm", "wRadiusCm", "wDurationSeconds", "wPowerPerRank",
+        "wSlowFraction", "wWindupSeconds", "eRangeCm", "eLandingRadiusCm",
+        "eMinimumTravelCm", "eCooldownReductionPerRank", "rRangeCm", "rRadiusCm",
+        "rDurationSeconds", "rPowerPerRank", "rCooldownReductionSecondsPerRank", "rPullCmPerSecond",
+        "rWindupSeconds", "damagePeriodSeconds", "fieldUpdatesPerSecond"
+      ],
+      "properties": {
+        "magicResistance": {"type": "number", "minimum": 0, "maximum": 500},
+        "curseDurationSeconds": {"type": "number", "minimum": 0.25, "maximum": 30},
+        "curseThreshold": {"type": "integer", "minimum": 2, "maximum": 5},
+        "curseBurstSeconds": {"type": "number", "minimum": 0.1, "maximum": 2},
+        "curseBaseDamage": {"type": "number", "minimum": 0, "maximum": 10000},
+        "curseDamagePerLevel": {"type": "number", "minimum": 0, "maximum": 1000},
+        "qRangeCm": {"type": "number", "minimum": 100, "maximum": 3000},
+        "qRadiusCm": {"type": "number", "minimum": 5, "maximum": 300},
+        "qSpeedCmPerSecond": {"type": "number", "minimum": 100, "maximum": 6000},
+        "qPowerPerRank": {"type": "number", "minimum": 0, "maximum": 10000},
+        "qBonusAttackRatio": {"type": "number", "minimum": 0, "maximum": 5},
+        "qWindupSeconds": {"type": "number", "minimum": 0.18, "maximum": 0.4},
+        "wRangeCm": {"type": "number", "minimum": 50, "maximum": 3000},
+        "wRadiusCm": {"type": "number", "minimum": 50, "maximum": 1200},
+        "wDurationSeconds": {"type": "number", "minimum": 0.1, "maximum": 15},
+        "wPowerPerRank": {"type": "number", "minimum": 0, "maximum": 1000},
+        "wSlowFraction": {"type": "number", "minimum": 0.01, "maximum": 0.95},
+        "wWindupSeconds": {"type": "number", "minimum": 0.18, "maximum": 0.4},
+        "eRangeCm": {"type": "number", "minimum": 50, "maximum": 1500},
+        "eLandingRadiusCm": {"type": "number", "minimum": 5, "maximum": 300},
+        "eMinimumTravelCm": {"type": "number", "minimum": 1, "maximum": 500},
+        "eCooldownReductionPerRank": {"type": "number", "minimum": 0, "maximum": 0.2},
+        "rRangeCm": {"type": "number", "minimum": 50, "maximum": 3000},
+        "rRadiusCm": {"type": "number", "minimum": 50, "maximum": 1200},
+        "rDurationSeconds": {"type": "number", "minimum": 0.1, "maximum": 15},
+        "rPowerPerRank": {"type": "number", "minimum": 0, "maximum": 1000},
+        "rCooldownReductionSecondsPerRank": {"type": "number", "minimum": 0, "maximum": 300},
+        "rPullCmPerSecond": {"type": "number", "minimum": 1, "maximum": 1000},
+        "rWindupSeconds": {"type": "number", "minimum": 0.35, "maximum": 0.78},
+        "damagePeriodSeconds": {"type": "number", "minimum": 0.1, "maximum": 5},
+        "fieldUpdatesPerSecond": {"type": "integer", "minimum": 5, "maximum": 60}
       }
     },
     "baseStats": {
@@ -58,7 +122,7 @@
       }
     },
     "ability": {
-      "description": "Q/W/E/R order and pattern identify the native cast. Rank modifiers and targeting shapes are shared engine rules.",
+      "description": "Q/W/E/R order and pattern identify the native cast. Heroes can have additional tuning when the schema and engine both support it.",
       "type": "object",
       "additionalProperties": false,
       "required": ["key", "name", "pattern", "cooldownSeconds", "manaCost"],
