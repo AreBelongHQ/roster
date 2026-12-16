@@ -11,15 +11,17 @@ Want to help keep a package available? Use [megaPin](https://github.com/AreBelon
 The [hero balance catalog](roster_balance.json) holds the playable heroes’ combat stats
 and ability tuning. To propose a buff or nerf, follow the [balance guide](BALANCE.md).
 
-[AreBelong](https://www.arebelong.com) is building a MOBA and sharing its characters
-for creators to download and use with credit. This repository is where you can
-propose new characters and improvements to existing ones.
+The [public character package index](character-packages.json) covers the creator
+roster and playable heroes. It includes [Madame Ashveil](https://www.arebelong.com/madame-ashveil),
+a display-only collaboration with [@WDefook](https://x.com/WDefook).
+Read the [Pinata workflow](CHARACTER_PACKAGES.md) for manifest links, artist credit
+and checks. Review the individual package and file notices before reuse.
 
 ## Make a contribution
 
 1. Publish and pin your character package to IPFS, with `manifest.json` at its root.
-2. Fork this repository. Edit **[roster.json](roster.json)** to add a hero ID and
-   package CID, or replace the CID for an existing hero.
+2. Edit [character-packages.json](character-packages.json) in your fork. For a community
+   package, update [roster.json](roster.json) with the same ID and CID.
 3. Open a pull request to `main` with a summary, asset authors/credit, reuse terms
    and known limitations. Jorge approves external PRs before they merge.
 
@@ -40,6 +42,7 @@ Use Node 24; there are no dependencies to install:
 node scripts/validate-roster.mjs
 node scripts/validate-world-assets.mjs
 node scripts/validate-balance.mjs
+node scripts/validate-character-packages.mjs
 node --test test/*.test.mjs
 ```
 

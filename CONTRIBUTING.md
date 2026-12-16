@@ -4,9 +4,10 @@ To submit a ward or courier CID, use the [world asset contribution guide](WORLD_
 To tune a playable hero’s combat stats or abilities, edit [roster_balance.json](roster_balance.json)
 and follow the [balance pull request guide](BALANCE.md).
 
-Propose changes to the AreBelong roster in **[roster.json](roster.json)** at the repository root.
-Adding a character or publishing a new revision normally requires changing only
-this file. Names, models, animations, stats, voice lines and other content belong
+Every new character or revision needs a [public package record](character-packages.json).
+Follow the [Pinata workflow](CHARACTER_PACKAGES.md) for credits, manifests and reviews.
+Only community packages go into [roster.json](roster.json). The following steps
+describe those contributions. Models, animations, stats and voice lines belong
 in that character's IPFS package, not in website source code.
 
 Website: https://www.arebelong.com
@@ -20,9 +21,9 @@ reviewed commit; a merged PR appears after the next roster import and deployment
 
 1. Prepare and pin a public IPFS **directory** with `manifest.json` at its root.
    Keep the package available: a CID identifies content but does not host or pin it.
-2. Fork this repository and edit `roster.json`. Add an entry to `heroes`, or change
+2. Fork this repository and update both indexes. Add an entry to `heroes`, or change
    the `cid` of an existing entry while preserving its `id`.
-3. With Node 24, run `node scripts/validate-roster.mjs` and
+3. With Node 24, run `node scripts/validate-roster.mjs`, `node scripts/validate-character-packages.mjs` and
    `node --test test/*.test.mjs`. No package installation is needed.
 4. Open a pull request targeting `AreBelongHQ/roster`, base branch `main`,
    explaining what changed. Include the new IPFS manifest

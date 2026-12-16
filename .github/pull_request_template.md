@@ -20,4 +20,4 @@ See the [hero balance guide](https://github.com/AreBelongHQ/roster/blob/main/BAL
 - Validation results:
 
 Read the [contribution guide](https://github.com/AreBelongHQ/roster/blob/main/CONTRIBUTING.md).
-For heroes edit `roster.json`. For wards and couriers edit `world-assets.json` and identify the role (vision, detection or delivery). Keep models and previews in the IPFS package. [Ward and courier guide](https://github.com/AreBelongHQ/roster/blob/main/WORLD_ASSETS.md)
+For heroes follow the [Pinata workflow](https://github.com/AreBelongHQ/roster/blob/main/CHARACTER_PACKAGES.md) and update `character-packages.json`. Include the manifest SHA-256 and whether the package is for display only. Community packages also update `roster.json`. For wards and couriers edit `world-assets.json` and identify the role (vision, detection or delivery). Keep models and previews in the IPFS package. [Ward and courier guide](https://github.com/AreBelongHQ/roster/blob/main/WORLD_ASSETS.md)

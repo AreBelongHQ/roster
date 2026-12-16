@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "id": "septima",
+      "cid": "bafybeicww7nu4kmqjutr4bt2rg2zbzf5cbaoxok756dq5qpwtxmpscuufy",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "01f1714f97c8038a9bbee2e6b8d5e8acd08fdd5876607a19d2d70c5201fdba50"
+    },
+    {
+      "id": "hesper",
+      "cid": "bafybeifyg4qff3i3c5d23vgnflrl7xqqpsl4avonlrihean5wsl7rd7z54",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "9a928f318324beaea5c4bcfede10557ba8460efdb9652f9c92dcfbb6d5b85d58"
+    },
+    {
+      "id": "barrow",
+      "cid": "bafybeifcybhuzoehjrmtkjb6qfxtflcqg35avjg6pcujfnqpnnz7g6nhoe",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "9c6fd83ec361b02dca36feddbed93159349feb1569ac77e41052923dcd132645"
+    },
+    {
+      "id": "veyra",
+      "cid": "bafybeididsxv6psae4rxt25ousjmw3knkskwu2jtzup36maue2q65wdzou",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "6f956791916066419a7cb227e4b1c26ebfd810d8ee6882cce7f2868c8af4a371"
+    },
+    {
+      "id": "orren",
+      "cid": "bafybeihzrn2jenmoyscwfaya6uly3jm6ggv2reihemp52rbfvvuvobapz4",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "592fc0471862977e26026d75af05ad2a66849ec4ce99612b16ca63bac012536e"
+    },
+    {
+      "id": "thessane",
+      "cid": "bafybeia2biflj2w3hz52q33suxfmq5a4d4hkuclcg36z2edtjhvdwcf6ji",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "2f6c25788f3b9ce1ec2305494786c3aa5a8c67ebc6e5a98387b670cd18e0be00"
+    },
+    {
+      "id": "wenna",
+      "cid": "bafybeifsv7q6zruwfhuls42s2n7padwf6relxkwo2osthwq6o2jyf6lvhi",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "cb363e1acdb7c9595bdd46f3fa530d6f45328a77b2b71f435f6dd54156c8478c"
+    },
+    {
+      "id": "gatekeeper",
+      "cid": "bafybeiblggkbuiqvr362ynso5etdsybaqwxrilgqlxfvxstzd3lmfdvquu",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "127ab0ddd7506e80c0df5146a82c2222a5a389e941b3f5342fe1dc528c31e9fd"
+    },
+    {
+      "id": "kessel",
+      "cid": "bafybeig5xan7t32uptdwa65wnbhw2jdntigjkod5nvlsxuoqvfwiphod7y",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com and original asset contributors. See CREDITS.txt",
+      "notice": "CREDITS.txt",
+      "manifestSha256": "7dbd456377eee63d11a4e8d2bbb8079b1433656ccce0ee4d32d3b7ce788e256e"
+    },
+    {
+      "id": "seraine",
+      "cid": "bafybeih3fpifxptriasibi52yt535rcafkrn4zkhb3i357na5qvym5vmam",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com and original asset contributors. See CREDITS.txt",
+      "notice": "CREDITS.txt",
+      "manifestSha256": "16f8fa7fd866bafd3cf05aa6cf49e21c0f7a6a1ae3b9363d6cdfdae09fa697d1"
+    },
+    {
+      "id": "varken",
+      "cid": "bafybeicdmls7qbki3tltwg7m4tvoe4zalprxxbpsr3d64wxjpl5um2yrry",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "f66e4b20b37e79f8edf1d67559ff131eea2d77213b9e07d6d2f2f444015fba26"
+    },
+    {
+      "id": "bodun",
+      "cid": "bafybeicqjeoat5tpxz6aeuaa46toj26vpeegrxgyvlaznsyeykjvzqa7n4",
+      "edition": "community",
+      "credit": "Character assets by AreBelong — arebelong.com",
+      "notice": "README.md",
+      "manifestSha256": "3d6a4631c2a3fe7de4fe3c910234015e1653414c51005c697280f548a62b8338"
+    },
+    {
+      "id": "ashveil",
+      "cid": "bafybeifi4kx3zex3ayybdfim3inavefkg3qb55hk2ylibtukngf4kw5ody",
+      "edition": "display-only",
+      "credit": "Original character design by @WDefook",
+      "notice": "manifest.json",
+      "manifestSha256": "26929ac0be15e196035601c0043c80df6c916f47d9fa1044a00915de6f854886"
+    }
+  ],
+  "pending": [
+    {
+      "id": "cassia",
+      "reason": "Awaiting approval of display materials."
+    },
+    {
+      "id": "torvak",
+      "reason": "Public release on hold."
+    },
+    {
+      "id": "veskar",
+      "reason": "Awaiting approval of display materials."
+    },
+    {
+      "id": "zylg",
+      "reason": "Awaiting approval of display materials."
+    }
+  ]
+}
